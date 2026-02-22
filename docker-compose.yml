@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: movie-recommender-app
+    ports:
+      - "8000:8000"   # FastAPI
+      - "8501:8501"   # Streamlit
+    env_file:
+      - .env
+    environment:
+      - BASE_URL=http://127.0.0.1:8000

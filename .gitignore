@@ -1,11 +1,11 @@
-# virtual env
+# virtual environment
 myenv/
 venv/
 
-# env variables
+# environment variables
 .env
 
-# python
+# python cache
 __pycache__/
 *.pyc
 

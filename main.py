@@ -10,8 +10,21 @@ app = FastAPI(
 @app.get("/")
 def home():
     return {
-        "status": "Movie content-based recommender running",
+        "status": "Movie recommender API running",
         "total_movies": len(new_df)
+    }
+
+@app.get("/health")
+def health_check():
+    if new_df is None:
+        raise HTTPException(
+            status_code=503,
+            detail="Model not loaded"
+        )
+
+    return {
+        "status": "OK",
+        "model_loaded": True
     }
 
 @app.get("/movies")
